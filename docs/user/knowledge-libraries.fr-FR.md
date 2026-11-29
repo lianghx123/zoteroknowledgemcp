@@ -4,7 +4,7 @@ Les bibliothèques de connaissances et leurs dossiers organisent les publication
 
 ## Ajouter des publications
 
-Utilisez **Ajouter à la base de connaissances** depuis le menu contextuel d’un élément ou d’une collection native et choisissez la destination. Une pièce jointe enfant fait importer sa publication parente et associe ses pièces jointes. Notes et annotations autonomes ne deviennent pas des ressources bibliographiques indépendantes.
+Dans le menu contextuel d’un élément Zotero, choisissez **Ajouter à la base de connaissances** pour utiliser la bibliothèque par défaut ou **Ajouter à la base de connaissances…** pour choisir la destination. Dans le menu d’une collection, choisissez **Ajouter les éléments de la collection à la base de connaissances…**. Sélectionner une pièce jointe importe sa publication parente et associe ses pièces jointes. Les notes et annotations autonomes ne sont pas importées comme publications.
 
 L’import ponctuel d’une collection comprend ses éléments directs. Les liaisons continues synchronisent séparément ses descendants. Les PDF éligibles sont traités si l’analyse est activée. Téléchargez ou restaurez d’abord les PDF absents dans Zotero ; le module ne le fait pas automatiquement.
 

@@ -4,6 +4,8 @@ Open **Zotero Settings → Knowledge MCP**. The pane has **Document parsing**,
 **Models and retrieval** and **MCP connection** tabs. Each tab retains its own
 save or apply action. Switching tabs retains unsaved inputs.
 
+[Get API credentials](api-credentials.md)
+
 ## Document parsing
 
 | Parser | Endpoint | Model |

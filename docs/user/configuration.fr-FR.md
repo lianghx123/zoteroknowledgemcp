@@ -2,6 +2,8 @@
 
 Ouvrez **Paramètres de Zotero → Knowledge MCP**. Les onglets **Analyse des documents**, **Modèles et recherche** et **Connexion MCP** possèdent leurs propres actions d’enregistrement ou d’application. Changer d’onglet conserve les saisies non enregistrées.
 
+[Obtenir les identifiants API](api-credentials.md)
+
 ## Analyse des documents
 
 | Service | Adresse | Modèle |

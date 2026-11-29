@@ -23,3 +23,27 @@ Bei eindeutiger Quellzuordnung sind Blocktypwechsel, Einfügen und bestätigtes 
 Blockänderungen anzuwenden speichert noch nicht das Dokument. Ungespeicherte Änderungen und der Verlauf im Arbeitsspeicher gehen beim Schließen des PDF-Readers oder Neustart von Plugin/Zotero verloren. Ausblenden der Markdown-Ansicht erhält die Sitzung.
 
 Speichern veröffentlicht nach Konfliktprüfung eine neue Inhaltsgeneration. Passende unveränderte Vektoren können wiederverwendet werden; geänderter Text folgt der Hintergrund-Embedding-Richtlinie. Sichern Sie bei einem Konflikt ungespeicherten Text vor dem Neuladen.
+
+## ReAct in Zotero { #react-showcase }
+
+Links steht das extrahierte Markdown, rechts das Original-PDF. [ReAct (Yao et al., arXiv v3)](https://arxiv.org/abs/2210.03629v3) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+[![Titel, Abstract und Gliederung neben Seite 1 des Original-PDFs](assets/showcase/react-overview.png)](assets/showcase/react-overview.png)
+
+*Titel, Abstract und Gliederung neben Seite 1 des Original-PDFs.*
+
+[![Abbildung 1 mit Bildunterschrift neben derselben Abbildung auf PDF-Seite 2](assets/showcase/react-reader.png)](assets/showcase/react-reader.png)
+
+*Abbildung 1 mit Bildunterschrift neben derselben Abbildung auf PDF-Seite 2.*
+
+[![Ein zusammenhängender Markdown-Absatz neben dem Seitenumbruch zwischen den PDF-Seiten 3 und 4](assets/showcase/react-cross-page.png)](assets/showcase/react-cross-page.png)
+
+*Ein zusammenhängender Markdown-Absatz neben dem Seitenumbruch zwischen den PDF-Seiten 3 und 4.*
+
+[![Ergebnisse für ALFWorld und WebShop als Markdown-Tabellen neben Tabelle 3 und 4 auf PDF-Seite 8](assets/showcase/react-results.png)](assets/showcase/react-results.png)
+
+*Ergebnisse für ALFWorld und WebShop als Markdown-Tabellen neben Tabelle 3 und 4 auf PDF-Seite 8.*
+
+[![Das erkannte WebGPT-Zitat mit Literatureintrag neben der Textstelle auf PDF-Seite 9](assets/showcase/react-citation.png)](assets/showcase/react-citation.png)
+
+*Das erkannte WebGPT-Zitat mit Literatureintrag neben der Textstelle auf PDF-Seite 9.*

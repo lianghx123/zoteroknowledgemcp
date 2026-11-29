@@ -40,10 +40,10 @@ Verify local links and relevant heading anchors after restructuring. Check skill
 frontmatter and paths when editing development instructions. User-visible workflow
 changes also require handbook updates in all seven languages.
 
-The root README, source-directory READMEs, showcase assets under `docs/assets/`,
-and development documents are browsed in GitHub. Only `docs/user/` is included in
-the Pages site. Updating a GitHub document does not require rebuilding Pages;
-handbook, theme, locale or site-configuration changes follow the workflow below.
+The root README, source-directory READMEs and development documents are browsed
+in GitHub. Pages builds the handbook from `docs/user/` and includes shared
+assets from `docs/theme/`. Handbook, theme, locale or site-configuration
+changes follow the publishing workflow below.
 
 Documentation-only changes skip the Windows/Linux `Plugin checks` matrix through
 its push/PR path exclusions. Handbook pages/assets, theme templates, MkDocs
@@ -63,7 +63,7 @@ copy controls. `mkdocs.yml` defines navigation and the project Pages base path.
 use their locale directory. The language selector keeps the equivalent page.
 Translations use filename suffixes such as `installation.zh-CN.md`; relative
 links continue to use `installation.md` and resolve within the selected language.
-All 11 handbook pages must exist in every locale. English fallback is disabled.
+All 12 handbook pages must exist in every locale. English fallback is disabled.
 Navigation, Material controls, descriptions and theme toggles are localized.
 Search uses explicit English, German, French, Spanish, Japanese and Chinese
 analyzers rather than treating region-tagged locale IDs as search language codes.
@@ -83,6 +83,11 @@ The deployed public URL is `https://lianghx123.github.io/zoteroknowledgemcp/`.
 The repository, handbook, preview installer and checksum are public. Readers do
 not need a GitHub account to download the release. Pages deployment and plugin
 release publication remain separate workflows.
+
+Keep shared showcase images in `docs/theme/assets/showcase/` so MkDocs makes
+them available to every language. Translate their captions and alternative text
+in the handbook pages. Record the paper version, reuse license, adaptations
+and capture environment in the [showcase notes](../assets/showcase/README.md).
 Localized homepages and installation pages provide version-pinned XPI and
 checksum buttons plus a release-inventory link. Update both pages and support
 status in all seven languages when distribution changes, and verify the actual

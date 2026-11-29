@@ -4,7 +4,7 @@ Las bibliotecas de conocimiento y sus carpetas organizan los documentos seleccio
 
 ## Añadir documentos
 
-Usa **Añadir a la base de conocimientos** en el menú contextual de un elemento o colección nativa y selecciona el destino. Un adjunto hijo incorpora su documento padre y enlaza sus adjuntos. Las notas y anotaciones independientes no se incorporan como documentos bibliográficos.
+En el menú contextual de un elemento de Zotero, elige **Añadir a la base de conocimientos** para usar la biblioteca predeterminada o **Añadir a la base de conocimientos…** para elegir el destino. En el menú de una colección, elige **Añadir los elementos de la colección a la base de conocimientos…**. Seleccionar un adjunto incorpora su documento padre y enlaza sus adjuntos. Las notas y anotaciones independientes no se incorporan como documentos bibliográficos.
 
 El alta puntual de una colección incluye sus elementos directos. Los vínculos continuos sincronizan descendientes por separado. Los PDF aptos se procesan si el análisis está activado. Descarga o restaura primero los PDF ausentes en Zotero; el complemento no lo hace automáticamente.
 

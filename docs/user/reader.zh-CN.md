@@ -23,3 +23,27 @@
 应用块修改不等于保存文档。关闭 PDF 阅读器，或重启插件、Zotero，会丢失未保存修改和内存中的撤销历史；仅隐藏 Markdown 面板会保留工作状态。
 
 保存会进行冲突检测并发布新内容版本。未变化且匹配的向量可复用，改变的文本遵循后台嵌入策略。若保存报告冲突，重新载入前请保留未保存文本。
+
+## 在 Zotero 中阅读《ReAct》 { #react-showcase }
+
+左侧是提取后的 Markdown，右侧是原 PDF。 [ReAct (Yao 等，arXiv v3)](https://arxiv.org/abs/2210.03629v3) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+[![标题、摘要和章节目录，与原 PDF 第 1 页并排显示](assets/showcase/react-overview.png)](assets/showcase/react-overview.png)
+
+*标题、摘要和章节目录，与原 PDF 第 1 页并排显示。*
+
+[![Markdown 中的图 1 和图注，与原 PDF 第 2 页的同一张图对照](assets/showcase/react-reader.png)](assets/showcase/react-reader.png)
+
+*Markdown 中的图 1 和图注，与原 PDF 第 2 页的同一张图对照。*
+
+[![左侧连续呈现同一段落，右侧原 PDF 在第 3 至 4 页之间分页](assets/showcase/react-cross-page.png)](assets/showcase/react-cross-page.png)
+
+*左侧连续呈现同一段落，右侧原 PDF 在第 3 至 4 页之间分页。*
+
+[![ALFWorld 和 WebShop 的实验结果以 Markdown 表格呈现，右侧对应原 PDF 第 8 页的表 3 和表 4](assets/showcase/react-results.png)](assets/showcase/react-results.png)
+
+*ALFWorld 和 WebShop 的实验结果以 Markdown 表格呈现，右侧对应原 PDF 第 8 页的表 3 和表 4。*
+
+[![WebGPT 的文内引文已匹配到参考文献条目，右侧为原 PDF 第 9 页的对应段落](assets/showcase/react-citation.png)](assets/showcase/react-citation.png)
+
+*WebGPT 的文内引文已匹配到参考文献条目，右侧为原 PDF 第 9 页的对应段落。*

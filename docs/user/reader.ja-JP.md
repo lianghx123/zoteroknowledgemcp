@@ -23,3 +23,27 @@
 ブロックの適用は文書保存とは異なります。PDF リーダーを閉じるか、プラグインや Zotero を再起動すると未保存変更とメモリ内履歴は失われます。Markdown を隠すだけなら作業状態を保持します。
 
 保存時は競合を検出し、新しいコンテンツ世代を公開します。未変更で互換性のあるベクトルは再利用でき、変更本文はバックグラウンド埋め込み設定に従います。競合時は再読込みの前に未保存テキストを控えてください。
+
+## Zotero で ReAct を読む { #react-showcase }
+
+左側に抽出した Markdown、右側に元の PDF が表示されます。 [ReAct (Yao ら、arXiv v3)](https://arxiv.org/abs/2210.03629v3) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+[![タイトル、要旨、目次を元の PDF の 1 ページと並べて表示](assets/showcase/react-overview.png)](assets/showcase/react-overview.png)
+
+*タイトル、要旨、目次を元の PDF の 1 ページと並べて表示。*
+
+[![Markdown の図 1 とキャプションを PDF の 2 ページにある同じ図と並べて表示](assets/showcase/react-reader.png)](assets/showcase/react-reader.png)
+
+*Markdown の図 1 とキャプションを PDF の 2 ページにある同じ図と並べて表示。*
+
+[![PDF の 3〜4 ページにまたがる段落を Markdown ではひと続きで表示](assets/showcase/react-cross-page.png)](assets/showcase/react-cross-page.png)
+
+*PDF の 3〜4 ページにまたがる段落を Markdown ではひと続きで表示。*
+
+[![ALFWorld と WebShop の結果を Markdown の表として表示し、PDF の 8 ページにある表 3 と表 4 と対照](assets/showcase/react-results.png)](assets/showcase/react-results.png)
+
+*ALFWorld と WebShop の結果を Markdown の表として表示し、PDF の 8 ページにある表 3 と表 4 と対照。*
+
+[![WebGPT の本文中の引用を参考文献と照合し、PDF の 9 ページにある該当箇所と並べて表示](assets/showcase/react-citation.png)](assets/showcase/react-citation.png)
+
+*WebGPT の本文中の引用を参考文献と照合し、PDF の 9 ページにある該当箇所と並べて表示。*

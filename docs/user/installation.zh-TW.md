@@ -5,21 +5,22 @@
 
 [發行說明與所有版本](https://github.com/lianghx123/zoteroknowledgemcp/releases)
 
-目前下載：0.2.0-preview.1，適用於 Zotero 10.0.x。原始碼、釋出頁 XPI 和驗證檔案均已公開，無需 GitHub 帳號即可下載。
-
 ## 使用要求
 
-- Zotero **10.0.x**。Windows 已進行原生開發驗證；macOS 和 Linux 的同等驗收仍待完成。
-- 需要處理的 PDF 附件已下載到本機。
-- 擷取 PDF 正文需要受支援的解析服務及其憑據；語意檢索還需要受支援的嵌入服務。
+先安裝 Zotero 10.0.x。安裝外掛只需要 Zotero 和 XPI。準備處理文獻時，再備妥本機 PDF 和解析服務的 API 憑據。 [申請 API 憑據](api-credentials.md)
 
-## 安裝
+## 在 Zotero 安裝 XPI
 
-1. 開啟[預覽版釋出頁](https://github.com/lianghx123/zoteroknowledgemcp/releases/tag/v0.2.0-preview.1)。
-2. 下載 **zotero-knowledge-mcp.xpi**。GitHub 的原始碼 ZIP、tar 壓縮包不能作為外掛安裝。
-3. 在 Zotero 中開啟**工具 → 外掛**，點選齒輪選單，選擇**從檔案安裝外掛…**，然後選擇 XPI。
-4. 如果 Zotero 要求重新啟動，請按提示操作。開啟 **Zotero 設定 → Knowledge MCP**。
-5. 按[第一篇文獻](quick-start.md)繼續操作。新安裝預設關閉解析、模型服務和本機 MCP。
+![安裝示意圖，從 XPI 檔案經附加元件管理頁進入 Zotero 設定中的 Knowledge MCP](assets/showcase/install-route.png)
+
+1. **下載檔案。** 將 [`zotero-knowledge-mcp.xpi`](https://github.com/lianghx123/zoteroknowledgemcp/releases/download/v0.2.0-preview.1/zotero-knowledge-mcp.xpi) 儲存到容易找到的位置，例如「下載」資料夾。在 GitHub 發行附件中，選擇以 `.xpi` 結尾的檔案。
+2. **開啟附加元件管理。** 在 Zotero 桌面應用程式選擇**工具 → 附加元件**，再點選管理畫面上方的齒輪。
+3. **選擇安裝檔。** 點選**從檔案安裝附加元件…**，選取下載的 XPI 並依提示確認。若 Zotero 要求重新啟動，請依提示操作。
+4. **確認安裝完成。** 在附加元件清單找到 **Zotero Knowledge MCP**。Windows 與 Linux 從**編輯 → 設定**進入，macOS 從 **Zotero → 設定**進入，再選取 **Knowledge MCP**。
+
+設定頁可開啟即表示安裝完成。新安裝預設關閉解析、語意檢索和 MCP。接著先[申請 API 憑據](api-credentials.md)，再[處理第一篇文獻](quick-start.md)。
+
+若 Zotero 拒絕安裝，請檢查附檔名是否為 `.xpi`、Zotero 版本是否相符，並按下方說明驗證檔案。更多問題見[疑難排解](troubleshooting.md)。
 
 ## 驗證下載檔案
 

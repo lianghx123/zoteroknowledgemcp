@@ -2,6 +2,8 @@
 
 Öffnen Sie **Zotero-Einstellungen → Knowledge MCP**. Die Bereiche **Dokumentanalyse**, **Modelle und Suche** und **MCP-Verbindung** besitzen eigene Aktionen zum Speichern oder Anwenden. Ein Bereichswechsel erhält ungespeicherte Eingaben.
 
+[API-Zugangsdaten erhalten](api-credentials.md)
+
 ## Dokumentanalyse
 
 | Dienst | Endpunkt | Modell |

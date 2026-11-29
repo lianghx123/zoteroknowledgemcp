@@ -1,31 +1,35 @@
 # Das erste Dokument verarbeiten
 
-Beginnen Sie mit einer Arbeit, deren PDF bereits lokal in Zotero liegt. Die Verarbeitung lädt das PDF zum konfigurierten Analysedienst hoch; prüfen Sie vor vertraulichen Dokumenten dessen Bedingungen.
+Installieren Sie das Plugin und wählen Sie ein PDF, das sich lokal in Zotero öffnen lässt. Für strukturiertes Lesen und Stichwortsuche benötigen Sie die API-Zugangsdaten von PaddleOCR oder MinerU. Für semantische Suche benötigen Sie zusätzlich einen Bailian-Embedding-Schlüssel. Der Analysedienst erhält das ausgewählte PDF. [Plugin installieren](installation.md) · [API-Zugangsdaten erhalten](api-credentials.md)
 
-## 1. Analysedienst konfigurieren
+![Schematischer Weg vom lokalen PDF über Import und Extraktion zum Markdown-Reader](assets/showcase/first-paper-route.png)
 
-Öffnen Sie **Zotero-Einstellungen → Knowledge MCP → Dokumentanalyse**. Wählen Sie **PaddleOCR (PaddleOCR VL-1.6)** oder **MinerU (VLM)**, geben Sie die passenden Zugangsdaten ein, aktivieren Sie die Analyse und speichern Sie. Endpunkte beschreibt die [Dienstkonfiguration](configuration.md).
+## 1. Analysedienst konfigurieren und speichern
 
-## 2. Arbeit hinzufügen
+Öffnen Sie **Zotero-Einstellungen → Knowledge MCP → Dokumentanalyse**. Wählen Sie unter **Parser** **PaddleOCR (PaddleOCR VL-1.6)** oder **MinerU (VLM)**. Geben Sie unter **API-Schlüssel** die Zugangsdaten ein, behalten Sie den Standardendpunkt bei, wählen Sie **Verarbeitung aktivieren** und klicken Sie auf **Speichern**.
 
-Klicken Sie in einer nativen Zotero-Literaturansicht mit der rechten Maustaste auf die Arbeit und wählen Sie **Zur Wissensdatenbank hinzufügen** und das Ziel. Das Plugin übernimmt Metadaten und stellt geeignete PDF-Anhänge in die Warteschlange. Erneutes Hinzufügen derselben Arbeit zum selben Ort erzeugt keine doppelte Ressource.
+Warten Sie auf die Speicherbestätigung. Endpunkte und Zugangsdaten beschreibt die [Dienstkonfiguration](configuration.md).
 
-Einträge ohne PDF können Metadaten enthalten, aber daraus allein entsteht kein extrahierter Volltext.
+## 2. Artikel aus der Zotero-Bibliothek hinzufügen
 
-## 3. Verarbeitung verfolgen
+Klicken Sie in der normalen Zotero-Liste mit der rechten Maustaste auf den Artikel und wählen Sie **Zur Wissensdatenbank hinzufügen**. Dadurch gelangt der Artikel in die Standard-Wissensbibliothek und das geeignete PDF in die Warteschlange. Für ein anderes Ziel wählen Sie **Zur Wissensdatenbank hinzufügen…**.
 
-Öffnen Sie **Importaufgaben**. Der Ablauf umfasst:
+## 3. Auf den Abschluss der Extraktion warten
 
-1. Zur Wissensdatenbank hinzufügen.
-2. Dokumentinhalt extrahieren.
-3. Semantische Suche vorbereiten, falls aktiviert.
+Klappen Sie links **Meine Wissensdatenbank** auf und wählen Sie **Importaufgaben**. Öffnen Sie die Aufgabe des Artikels und prüfen Sie **Dokumentinhalt extrahieren**. Sobald der Inhalt gespeichert ist, können Sie ihn lesen und durchsuchen. Die semantische Indexierung ist optional.
 
-Die Extraktion umfasst Vorbereitung, Upload, Warten beim Anbieter, Analyse, Download und lokales Speichern. Seitenprozente des Anbieters betreffen nur die Extraktion, nicht den gesamten Ablauf. Prüfen Sie Fehler und nutzen Sie Abbrechen oder Wiederholen. Eine Wiederholung der Vektorphase lädt das PDF nicht erneut hoch.
+Fehlt die Aufgabe, prüfen Sie, ob das PDF lokal verfügbar ist und die Analyse aktiviert und gespeichert wurde. Prüfen Sie bei einem Fehler die Aufgabendetails, beheben Sie das Problem und wiederholen Sie den Versuch. Siehe [Fehlerbehebung](troubleshooting.md).
 
-## 4. Ergebnis lesen
+## 4. PDF öffnen und M anklicken
 
-Öffnen Sie das PDF im nativen Zotero-Reader und klicken Sie auf **M**. War es bereits vor Abschluss geöffnet, schließen und öffnen Sie es erneut. Nutzen Sie Inhaltsverzeichnis, Dokumentsuche und Zitatvorschauen. Siehe [Lesen und bearbeiten](reader.md).
+Öffnen Sie dasselbe PDF und klicken Sie in der Reader-Symbolleiste neben der Seitenleisten-Schaltfläche auf **M**. Falls das PDF bereits offen war, schließen und öffnen Sie es erneut. Im Markdown-Bereich erscheinen die Überschriften und der extrahierte Text.
 
-## 5. Suchen oder einen Client verbinden
+[![Titel, Abstract und Gliederung neben Seite 1 des Original-PDFs](assets/showcase/react-overview.png)](assets/showcase/react-overview.png)
 
-Veröffentlichter Text ist ohne Embedding-Dienst durchsuchbar. Aktivieren und konfigurieren Sie für die semantische Suche die Modelldienste und warten Sie auf die Indexierung. Verwenden Sie dann die [Suche](search.md) oder [verbinden Sie einen lokalen KI-Client](mcp.md).
+Links steht das extrahierte Markdown, rechts das Original-PDF. [ReAct (Yao et al., arXiv v3)](https://arxiv.org/abs/2210.03629v3) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+Klicken Sie auf eine Überschrift im Inhaltsverzeichnis oder suchen Sie in der Suchseitenleiste nach einem sichtbaren Begriff. Siehe [Lesen und bearbeiten](reader.md).
+
+## 5. Artikelübergreifend suchen oder einen Client verbinden
+
+Finden Sie Passagen über die [Textsuche](search.md). Für die semantische Suche [richten Sie einen Embedding-Dienst ein](configuration.md) und warten auf die Indexierung. Für die Nutzung in einer lokalen KI-Anwendung [richten Sie MCP ein](mcp.md).

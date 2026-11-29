@@ -1,6 +1,8 @@
 # Zotero Knowledge MCP
 
-Transformez des pièces jointes PDF sélectionnées dans Zotero en une bibliothèque de connaissances consultable localement. Lisez et corrigez le texte extrait à côté du PDF, puis autorisez explicitement un client IA à y accéder via le Model Context Protocol (MCP).
+Lisez des articles structurés dans Zotero et donnez à votre agent d’IA accès aux mêmes publications. Zotero Knowledge MCP organise les PDF sélectionnés en une base locale de sections, tableaux, figures et blocs de texte.
+
+[Lecture structurée](#structured-reading) · [Connecter un agent](#connect-agent) · [Installation et API](#install-and-api)
 
 **Version actuelle : 0.2.0-preview.1.** Nécessite Zotero **10.0.x**. Les vérifications natives ont utilisé Windows et Zotero 10.0.6–10.0.8 ; une validation équivalente sous macOS et Linux reste à effectuer. Cette préversion s’installe et se met à niveau manuellement.
 
@@ -9,30 +11,49 @@ Transformez des pièces jointes PDF sélectionnées dans Zotero en une biblioth�
 
 [Notes et toutes les versions](https://github.com/lianghx123/zoteroknowledgemcp/releases)
 
-Téléchargement actuel : 0.2.0-preview.1 pour Zotero 10.0.x. Le code source, le XPI publié et sa somme de contrôle sont publics et téléchargeables sans compte GitHub.
+## Lire un article structuré à côté du PDF d’origine { #structured-reading }
 
-## Commencer
+Dans le lecteur Zotero, cliquez sur **M** pour ouvrir le volet Markdown. Utilisez le sommaire pour accéder à une section et comparer figures, tableaux et texte au PDF. Corrigez et enregistrez le texte au besoin.
 
-1. [Installez le module](installation.md) depuis le fichier XPI publié.
-2. [Traitez votre premier document](quick-start.md) avec un service d’analyse pris en charge.
-3. [Configurez la recherche sémantique](configuration.md) pour les recherches utilisant un modèle.
-4. [Connectez un client IA](mcp.md) pour rechercher et lire depuis des outils externes.
+Le volet de gauche affiche le texte extrait en Markdown, celui de droite le PDF d’origine. [ReAct (Yao et al., arXiv v3)](https://arxiv.org/abs/2210.03629v3) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
-Les utilisateurs n’ont besoin ni de Node.js, npm ou Python, ni d’un serveur séparé. Les services d’analyse et de modèles peuvent nécessiter un compte, des identifiants API et un quota payant.
+[![Titre, résumé et sommaire à côté de la page 1 du PDF d’origine](assets/showcase/react-overview.png)](assets/showcase/react-overview.png)
 
-## Fonctions disponibles
+*Titre, résumé et sommaire à côté de la page 1 du PDF d’origine.*
 
-| Tâche | Guide |
-| --- | --- |
-| Organiser les publications et synchroniser des collections Zotero | [Bibliothèques de connaissances](knowledge-libraries.md) |
-| Rechercher des publications et passages par texte ou sémantique | [Recherche](search.md) |
-| Lire le Markdown, consulter les citations et enregistrer des corrections | [Lecture et modification](reader.md) |
-| Autoriser des clients IA locaux à accéder aux bibliothèques | [Connexion MCP](mcp.md) |
-| Comprendre les requêtes externes, identifiants et sauvegardes | [Données et confidentialité](privacy.md) |
-| Résoudre les problèmes de configuration et de traitement | [Dépannage](troubleshooting.md) |
+[![Figure 1 et sa légende à côté de la même figure à la page 2 du PDF](assets/showcase/react-reader.png)](assets/showcase/react-reader.png)
 
-## Limites de la préversion
+*Figure 1 et sa légende à côté de la même figure à la page 2 du PDF.*
 
-Zotero conserve la gestion de la bibliothèque et des pièces jointes originales. Le module stocke les contenus dérivés localement et utilise les services configurés pour l’analyse, les embeddings et le reclassement facultatif. L’accès MCP distant public, la synchronisation cloud du module, l’import direct de résultats d’analyse arbitraires et la sauvegarde/restauration complète intégrée ne sont pas disponibles. La validation du flux complet sur environ 1 000 publications reste à effectuer.
+[![Un paragraphe continu en Markdown à côté du saut de page entre les pages 3 et 4 du PDF](assets/showcase/react-cross-page.png)](assets/showcase/react-cross-page.png)
+
+*Un paragraphe continu en Markdown à côté du saut de page entre les pages 3 et 4 du PDF.*
+
+[![Résultats ALFWorld et WebShop en Markdown à côté des tableaux 3 et 4, page 8 du PDF](assets/showcase/react-results.png)](assets/showcase/react-results.png)
+
+*Résultats ALFWorld et WebShop en Markdown à côté des tableaux 3 et 4, page 8 du PDF.*
+
+[![La citation de WebGPT associée à sa référence bibliographique à côté du passage de la page 9 du PDF](assets/showcase/react-citation.png)](assets/showcase/react-citation.png)
+
+*La citation de WebGPT associée à sa référence bibliographique à côté du passage de la page 9 du PDF.*
+
+[Guide du lecteur](reader.md)
+
+## Donner à un agent d’IA accès à la base via MCP { #connect-agent }
+
+Un agent compatible sur le même ordinateur peut interroger les bibliothèques autorisées, trouver un article et lire une section ou un bloc de texte précis. Le résultat inclut du Markdown et des identifiants qui permettent de retrouver le passage dans l’article.
+
+[![MCP relie Zotero à un agent d’IA](assets/showcase/mcp-overview.png)](assets/showcase/mcp-overview.png)
+
+[Connexion MCP](mcp.md) · [Bibliothèques de connaissances](knowledge-libraries.md) · [Recherche](search.md)
+
+## Installer le module et lire une première publication { #install-and-api }
+
+1. [Installez le module](installation.md) — Installez le XPI dans Zotero et vérifiez que **Knowledge MCP** apparaît dans les paramètres.
+2. [Obtenir les identifiants API](api-credentials.md) — Obtenez un jeton d’analyse PaddleOCR ou MinerU. Pour chercher par sens, obtenez aussi une clé d’embedding Bailian.
+3. [Traitez votre premier document](quick-start.md) — Configurez un service d’analyse, ajoutez un PDF et ouvrez son texte Markdown avec **M**.
+4. [Connexion MCP](mcp.md) — Activez MCP quand vous souhaitez donner accès à la bibliothèque à un agent.
+
+[Configurez la recherche sémantique](configuration.md) · [Données et confidentialité](privacy.md) · [Dépannage](troubleshooting.md)
 
 Auteur : [lianghx123](https://github.com/lianghx123). Le [code et les versions](https://github.com/lianghx123/zoteroknowledgemcp) sont accessibles publiquement.

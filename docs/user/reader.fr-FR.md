@@ -23,3 +23,27 @@ Le changement de type, l’insertion et la suppression confirmée sont disponibl
 Appliquer un bloc n’enregistre pas le document. Les modifications non enregistrées et l’historique en mémoire sont perdus à la fermeture du lecteur ou au redémarrage du module/Zotero. Masquer le panneau Markdown conserve la session.
 
 L’enregistrement publie une nouvelle génération après contrôle des conflits. Les vecteurs compatibles inchangés sont réutilisables ; le texte modifié suit la politique d’embeddings en arrière-plan. En cas de conflit, conservez le texte non enregistré avant de recharger.
+
+## ReAct dans Zotero { #react-showcase }
+
+Le volet de gauche affiche le texte extrait en Markdown, celui de droite le PDF d’origine. [ReAct (Yao et al., arXiv v3)](https://arxiv.org/abs/2210.03629v3) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+[![Titre, résumé et sommaire à côté de la page 1 du PDF d’origine](assets/showcase/react-overview.png)](assets/showcase/react-overview.png)
+
+*Titre, résumé et sommaire à côté de la page 1 du PDF d’origine.*
+
+[![Figure 1 et sa légende à côté de la même figure à la page 2 du PDF](assets/showcase/react-reader.png)](assets/showcase/react-reader.png)
+
+*Figure 1 et sa légende à côté de la même figure à la page 2 du PDF.*
+
+[![Un paragraphe continu en Markdown à côté du saut de page entre les pages 3 et 4 du PDF](assets/showcase/react-cross-page.png)](assets/showcase/react-cross-page.png)
+
+*Un paragraphe continu en Markdown à côté du saut de page entre les pages 3 et 4 du PDF.*
+
+[![Résultats ALFWorld et WebShop en Markdown à côté des tableaux 3 et 4, page 8 du PDF](assets/showcase/react-results.png)](assets/showcase/react-results.png)
+
+*Résultats ALFWorld et WebShop en Markdown à côté des tableaux 3 et 4, page 8 du PDF.*
+
+[![La citation de WebGPT associée à sa référence bibliographique à côté du passage de la page 9 du PDF](assets/showcase/react-citation.png)](assets/showcase/react-citation.png)
+
+*La citation de WebGPT associée à sa référence bibliographique à côté du passage de la page 9 du PDF.*

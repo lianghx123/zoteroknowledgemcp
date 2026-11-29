@@ -5,21 +5,22 @@
 
 [リリースノートとすべてのバージョン](https://github.com/lianghx123/zoteroknowledgemcp/releases)
 
-現在のダウンロードは Zotero 10.0.x 向けの 0.2.0-preview.1 です。ソース、リリースの XPI とチェックサムは公開されており、GitHub アカウントなしでダウンロードできます。
-
 ## 必要な環境
 
-- Zotero **10.0.x**。Windows でネイティブ検証済みですが、macOS と Linux の同等の検証は未完了です。
-- 処理対象の PDF 添付ファイルがローカルにあること。
-- 本文抽出には対応する解析サービスと認証情報が必要です。セマンティック検索には対応する埋め込みサービスも必要です。
+Zotero 10.0.x を先にインストールしてください。プラグインのインストールに必要なのは Zotero と XPI です。文献の処理にはローカルの PDF と解析サービスの API 認証情報を用意します。 [API 認証情報の取得](api-credentials.md)
 
-## インストール
+## Zotero に XPI をインストールする
 
-1. [プレビュー版リリース](https://github.com/lianghx123/zoteroknowledgemcp/releases/tag/v0.2.0-preview.1)を開きます。
-2. **zotero-knowledge-mcp.xpi** をダウンロードします。ソースの ZIP や tar はインストールできるプラグインではありません。
-3. Zotero の **ツール → プラグイン**から歯車メニューを開き、**ファイルからプラグインをインストール…**で XPI を選びます。
-4. 求められた場合は再起動し、**Zotero 設定 → Knowledge MCP** を開きます。
-5. [最初の文献](quick-start.md)へ進みます。新規インストールでは解析、モデルサービス、ローカル MCP は無効です。
+![XPI ファイルをプラグイン管理画面でインストールし、Zotero 設定の Knowledge MCP を開くまでの図](assets/showcase/install-route.png)
+
+1. **ダウンロードする。** [`zotero-knowledge-mcp.xpi`](https://github.com/lianghx123/zoteroknowledgemcp/releases/download/v0.2.0-preview.1/zotero-knowledge-mcp.xpi) をダウンロードフォルダーなどに保存します。GitHub リリースの配布ファイルから、拡張子が `.xpi` のファイルを選びます。
+2. **プラグイン管理画面を開く。** Zotero デスクトップで **ツール → プラグイン** を選び、管理画面の上部にある歯車アイコンをクリックします。
+3. **インストールするファイルを選ぶ。** **ファイルからプラグインをインストール…** を選び、ダウンロードした XPI を開いて確認します。再起動を求められた場合は、Zotero を再起動します。
+4. **インストールを確認する。** 一覧で **Zotero Knowledge MCP** を探します。Windows と Linux では **編集** メニューから、macOS では **Zotero** メニューから設定を開き、**Knowledge MCP** を選びます。
+
+設定画面が開けばインストール完了です。初期状態では文書解析、意味検索、MCP は無効です。[API 認証情報の取得](api-credentials.md)から[最初の文献の処理](quick-start.md)へ進みます。
+
+インストールできない場合は、`.xpi` 拡張子、Zotero のバージョン、以下のチェックサムを確認してください。詳しくは[トラブルシューティング](troubleshooting.md)を参照してください。
 
 ## ダウンロードの確認
 

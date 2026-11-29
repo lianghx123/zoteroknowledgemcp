@@ -2,6 +2,8 @@
 
 Abre **Ajustes de Zotero → Knowledge MCP**. Las pestañas **Análisis de documentos**, **Modelos y búsqueda** y **Conexión MCP** tienen sus propias acciones de guardar o aplicar. Cambiar de pestaña conserva los datos sin guardar.
 
+[Obtener credenciales de API](api-credentials.md)
+
 ## Análisis de documentos
 
 | Servicio | Dirección | Modelo |

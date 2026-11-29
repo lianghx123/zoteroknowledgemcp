@@ -4,7 +4,7 @@ Wissensbibliotheken und Ordner organisieren die ausgewählten Arbeiten unabhäng
 
 ## Arbeiten hinzufügen
 
-Verwenden Sie **Zur Wissensdatenbank hinzufügen** im Kontextmenü eines nativen Eintrags oder einer Sammlung und wählen Sie das Ziel. Ein untergeordneter Anhang übernimmt die übergeordnete Arbeit und verknüpft ihre Anhänge. Eigenständige Notizen und Anmerkungen werden nicht als Literaturressourcen übernommen.
+Wählen Sie im Kontextmenü eines Zotero-Eintrags **Zur Wissensdatenbank hinzufügen** für die Standardbibliothek oder **Zur Wissensdatenbank hinzufügen…**, um das Ziel zu wählen. Verwenden Sie für Sammlungen **Sammlungseinträge zur Wissensdatenbank hinzufügen…**. Die Auswahl eines untergeordneten Anhangs übernimmt die übergeordnete Arbeit und verknüpft ihre Anhänge. Eigenständige Notizen und Anmerkungen werden nicht als Literaturressourcen übernommen.
 
 Einmalige Sammlungsimporte enthalten direkte Einträge. Fortlaufende Bindungen synchronisieren Nachkommen separat. Geeignete PDFs können bei aktivierter Analyse verarbeitet werden. Fehlende PDFs müssen zuerst in Zotero heruntergeladen oder wiederhergestellt werden; das Plugin lädt sie nicht automatisch.
 

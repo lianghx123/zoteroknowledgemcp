@@ -72,6 +72,7 @@ plugins:
             Welcome: 欢迎
             Getting started: 快速入门
             Install and upgrade: 安装与升级
+            Get API credentials: 申请 API 凭据
             First document: 处理第一篇文献
             Configure services: 配置服务
             Using the plugin: 使用插件
@@ -105,6 +106,7 @@ plugins:
             Welcome: 歡迎
             Getting started: 快速入門
             Install and upgrade: 安裝與升級
+            Get API credentials: 申請 API 憑據
             First document: 處理第一篇文獻
             Configure services: 設定服務
             Using the plugin: 使用外掛
@@ -140,6 +142,7 @@ plugins:
             Install and upgrade: Installation und Upgrade
             First document: Das erste Dokument
             Configure services: Dienste konfigurieren
+            Get API credentials: API-Zugangsdaten erhalten
             Using the plugin: Plugin verwenden
             Knowledge libraries: Wissensbibliotheken
             Search: Suche
@@ -173,6 +176,7 @@ plugins:
             Install and upgrade: Installation et mise à niveau
             First document: Premier document
             Configure services: Configurer les services
+            Get API credentials: Obtenir les identifiants API
             Using the plugin: Utiliser le module
             Knowledge libraries: Bibliothèques de connaissances
             Search: Recherche
@@ -206,6 +210,7 @@ plugins:
             Install and upgrade: Instalación y actualización
             First document: Primer documento
             Configure services: Configurar servicios
+            Get API credentials: Obtener credenciales de API
             Using the plugin: Usar el complemento
             Knowledge libraries: Bibliotecas de conocimiento
             Search: Búsqueda
@@ -239,6 +244,7 @@ plugins:
             Install and upgrade: インストールと更新
             First document: 最初の文献を処理
             Configure services: サービスの設定
+            Get API credentials: API 認証情報の取得
             Using the plugin: プラグインの使い方
             Knowledge libraries: ナレッジライブラリ
             Search: 検索
@@ -259,6 +265,7 @@ nav:
   - Welcome: index.md
   - Getting started:
       - Install and upgrade: installation.md
+      - Get API credentials: api-credentials.md
       - First document: quick-start.md
       - Configure services: configuration.md
   - Using the plugin:

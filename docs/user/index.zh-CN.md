@@ -1,6 +1,8 @@
 # Zotero Knowledge MCP
 
-将选定的 Zotero PDF 附件转换为可在本地检索的知识库。在 PDF 旁阅读提取的正文，按需修正文稿，并通过模型上下文协议（MCP）明确授权 AI 客户端访问。
+在 Zotero 中阅读结构化论文，让 AI Agent 通过 MCP 查阅同一份文献知识库。插件把选中的 PDF 整理为可按章节、图表和文本块读取的本地知识库。
+
+[结构化阅读](#structured-reading) · [连接 Agent](#connect-agent) · [安装与 API](#install-and-api)
 
 **当前版本：0.2.0-preview.1。** 需要 Zotero **10.0.x**。原生验收使用 Windows 和 Zotero 10.0.6–10.0.8；macOS、Linux 的同等验收仍待完成。预览版目前采用手动安装与升级。
 
@@ -9,30 +11,49 @@
 
 [发行说明与全部版本](https://github.com/lianghx123/zoteroknowledgemcp/releases)
 
-当前下载：0.2.0-preview.1，适用于 Zotero 10.0.x。源码、发布页 XPI 和校验文件均已公开，无需 GitHub 账号即可下载。
+## 对照原 PDF 阅读结构化论文 { #structured-reading }
 
-## 从这里开始
+在 Zotero 的 PDF 阅读器中点击 **M** 打开 Markdown 窗格。可以从目录跳到指定章节，查看图表并核对原 PDF。遇到解析错误时，可编辑并保存修正。
 
-1. 从发布页下载 XPI 并[安装插件](installation.md)。
-2. 使用受支持的解析服务[处理第一篇文献](quick-start.md)。
-3. 如需基于模型的检索，请[配置语义检索](configuration.md)。
-4. 如需外部工具检索和阅读，请[连接 AI 客户端](mcp.md)。
+左侧是提取后的 Markdown，右侧是原 PDF。 [ReAct (Yao 等，arXiv v3)](https://arxiv.org/abs/2210.03629v3) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
-普通用户不需要 Node.js、npm、Python 或单独的后台服务器。解析和模型服务可能需要账号、API 凭据及付费额度。
+[![标题、摘要和章节目录，与原 PDF 第 1 页并排显示](assets/showcase/react-overview.png)](assets/showcase/react-overview.png)
 
-## 可以完成的任务
+*标题、摘要和章节目录，与原 PDF 第 1 页并排显示。*
 
-| 任务 | 指南 |
-| --- | --- |
-| 组织选定文献并同步 Zotero 分类 | [知识库](knowledge-libraries.md) |
-| 使用文本或语义检索查找文献与片段 | [检索](search.md) |
-| 阅读 Markdown、查看引文并保存正文修正 | [阅读与编辑](reader.md) |
-| 授权本机 AI 客户端访问知识库 | [MCP 连接](mcp.md) |
-| 了解外部请求、凭据与备份 | [数据与隐私](privacy.md) |
-| 排查配置和处理问题 | [故障排查](troubleshooting.md) |
+[![Markdown 中的图 1 和图注，与原 PDF 第 2 页的同一张图对照](assets/showcase/react-reader.png)](assets/showcase/react-reader.png)
 
-## 预览版范围
+*Markdown 中的图 1 和图注，与原 PDF 第 2 页的同一张图对照。*
 
-Zotero 继续管理原始文献库和附件。插件在本地保存派生内容，通过配置的外部服务执行解析、嵌入和可选的重排。目前不提供公网远程 MCP、插件云同步、任意解析结果直接导入或完整备份恢复工具。约 1,000 篇文献的完整工作流验收仍待完成。
+[![左侧连续呈现同一段落，右侧原 PDF 在第 3 至 4 页之间分页](assets/showcase/react-cross-page.png)](assets/showcase/react-cross-page.png)
+
+*左侧连续呈现同一段落，右侧原 PDF 在第 3 至 4 页之间分页。*
+
+[![ALFWorld 和 WebShop 的实验结果以 Markdown 表格呈现，右侧对应原 PDF 第 8 页的表 3 和表 4](assets/showcase/react-results.png)](assets/showcase/react-results.png)
+
+*ALFWorld 和 WebShop 的实验结果以 Markdown 表格呈现，右侧对应原 PDF 第 8 页的表 3 和表 4。*
+
+[![WebGPT 的文内引文已匹配到参考文献条目，右侧为原 PDF 第 9 页的对应段落](assets/showcase/react-citation.png)](assets/showcase/react-citation.png)
+
+*WebGPT 的文内引文已匹配到参考文献条目，右侧为原 PDF 第 9 页的对应段落。*
+
+[阅读指南](reader.md)
+
+## 让 AI Agent 通过 MCP 查阅知识库 { #connect-agent }
+
+同一台电脑上的兼容 Agent 可以检索你授权的知识库，找到论文后按章节或文本块读取。返回的 Markdown 附有来源标识，便于把引用的段落追溯到原论文。
+
+[![通过 MCP 连接 Zotero 和 AI Agent](assets/showcase/mcp-overview.png)](assets/showcase/mcp-overview.png)
+
+[MCP 连接](mcp.md) · [知识库](knowledge-libraries.md) · [检索](search.md)
+
+## 安装并读到第一篇文献 { #install-and-api }
+
+1. [安装插件](installation.md) — 在 Zotero 中安装 XPI，确认设置里出现 **Knowledge MCP**。
+2. [申请 API 凭据](api-credentials.md) — 先准备 PaddleOCR 或 MinerU 的解析 API 凭据。如果要用语义检索，再准备阿里云百炼的向量化 API Key。
+3. [处理第一篇文献](quick-start.md) — 配置一个解析服务，添加一篇带 PDF 的文献，然后在阅读器中点击 **M** 打开 Markdown 正文。
+4. [MCP 连接](mcp.md) — 需要 Agent 查阅文献时，启用 MCP 并连接知识库。
+
+[配置语义检索](configuration.md) · [数据与隐私](privacy.md) · [故障排查](troubleshooting.md)
 
 插件作者：[lianghx123](https://github.com/lianghx123)。[源码与发布版本](https://github.com/lianghx123/zoteroknowledgemcp)均可公开访问。

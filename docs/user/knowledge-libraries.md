@@ -7,10 +7,11 @@ its processed content.
 
 ## Add papers
 
-Use **Add to Knowledge Base** from a native Zotero item or collection context
-menu and select a destination. A child attachment admits its parent paper and
-links its attachments. Standalone notes and annotations are not admitted as
-independent literature items.
+From a Zotero item's context menu, choose **Add to Knowledge Base** to use the
+default library or **Add to Knowledge Base…** to select a destination. For a
+collection, use **Add Collection Items to Knowledge Base…** in its context
+menu. Selecting a child attachment adds its parent paper and links its
+attachments. Standalone notes and annotations are not imported as papers.
 
 One-time collection admission includes direct items. Continuous collection
 bindings provide a separate synchronization workflow for descendants.

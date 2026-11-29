@@ -2,182 +2,87 @@
 
 # Zotero Knowledge MCP
 
-**Read, search and connect your Zotero papers to AI research tools.**
+**Read structured papers in Zotero. Give your AI agent access to the same literature.**
 
-Zotero Knowledge MCP turns selected PDF attachments into a local knowledge
-library. Extract their text, read and correct it beside the original PDF, find
-relevant passages across your papers, and give compatible AI clients controlled
-access through the Model Context Protocol (MCP).
+Zotero Knowledge MCP extracts selected PDFs into a local knowledge base with sections, tables, figures and text blocks. Read that structure alongside the PDF in Zotero, or let an authorized AI agent search and read it over MCP.
 
-Your papers stay organized in Zotero. The plugin adds processed text, knowledge
-folders, retrieval and AI access to that workflow. It works with MCP clients such
-as AI-Scientist and Codex; you can also use its reading and search tools directly.
+[Structured reading](#structured-reading) · [Connect an agent](#connect-agent) · [Installation and APIs](#install-and-api)
 
-**[Download the preview XPI](https://github.com/lianghx123/zoteroknowledgemcp/releases/download/v0.2.0-preview.1/zotero-knowledge-mcp.xpi)**
-· **[User guide](https://lianghx123.github.io/zoteroknowledgemcp/)**
-· [Release notes](https://github.com/lianghx123/zoteroknowledgemcp/releases/tag/v0.2.0-preview.1)
-· [Report a problem](https://github.com/lianghx123/zoteroknowledgemcp/issues)
+**[Download the XPI](https://github.com/lianghx123/zoteroknowledgemcp/releases/download/v0.2.0-preview.1/zotero-knowledge-mcp.xpi)** · **[User guide](https://lianghx123.github.io/zoteroknowledgemcp/)** · **[简体中文手册](https://lianghx123.github.io/zoteroknowledgemcp/zh-CN/)** · [Release notes](https://github.com/lianghx123/zoteroknowledgemcp/releases/tag/v0.2.0-preview.1)
 
-User guides: [English](https://lianghx123.github.io/zoteroknowledgemcp/)
-· [简体中文](https://lianghx123.github.io/zoteroknowledgemcp/zh-CN/)
-· [繁體中文](https://lianghx123.github.io/zoteroknowledgemcp/zh-TW/)
-· [Deutsch](https://lianghx123.github.io/zoteroknowledgemcp/de/)
-· [Français](https://lianghx123.github.io/zoteroknowledgemcp/fr-FR/)
-· [Español](https://lianghx123.github.io/zoteroknowledgemcp/es-ES/)
-· [日本語](https://lianghx123.github.io/zoteroknowledgemcp/ja-JP/)
+Preview **0.2.0-preview.1** requires **Zotero 10.0.x**. Native development verification has used Windows. [Platform compatibility](https://lianghx123.github.io/zoteroknowledgemcp/support/)
 
-> **Preview: 0.2.0-preview.1 · Zotero 10.0.x**
-> Native development checks have used Windows with Zotero 10.0.6–10.0.8.
-> Equivalent macOS/Linux acceptance is pending. Source, release installers and
-> checksums are public; downloads do not require a GitHub account.
+<a name="structured-reading"></a>
 
-## What you can do
+## Read a structured paper beside the original PDF
 
-| When you want to… | The plugin helps you… |
-| --- | --- |
-| Bring a set of papers into a research workflow | Add selected items to knowledge libraries and folders, or continuously synchronize a Zotero collection. |
-| Read a dense PDF more comfortably | Extract structured text with headings, formulas, tables and images, then open a Markdown companion in Zotero's PDF reader. |
-| Find the passage you remember | Search by text or meaning, combine both, and inspect passages linked to their source documents. |
-| Correct an extraction mistake | Edit Markdown blocks, preview changes, undo/redo and explicitly save the corrected document. |
-| Let an AI client work with your literature | Authorize it to discover papers, search and read structured content using library-scoped MCP tokens. |
-| Keep access under your control | Choose admitted papers, configured services, authorized libraries and separate read/write permissions. |
+After extraction, open the PDF in Zotero and click **M**. Use the Markdown outline to jump to a method or result, compare figures and tables with the PDF, and preview recognized references from their in-text citations. If extraction gets a paragraph wrong, edit the block, preview the correction and select **Save document**. [Read and edit extracted text](https://lianghx123.github.io/zoteroknowledgemcp/reader/)
 
-## See it in action
+Use knowledge libraries and folders to group papers by project, and search for a passage within the current paper or across the library. Keyword search works once the text is extracted. Semantic search also needs embeddings. [Organize your papers](https://lianghx123.github.io/zoteroknowledgemcp/knowledge-libraries/) · [Search papers and passages](https://lianghx123.github.io/zoteroknowledgemcp/search/)
 
-The demonstrations below use the current plugin's actual reader components with
-an original fictional paper in a browser fixture. They show component behavior,
-not a complete native Zotero window, provider-quality evaluation or real research
-findings. No private literature is included. [Screenshot details](docs/assets/showcase/README.md).
+The left pane shows the extracted Markdown, and the right pane shows the original PDF.
 
-### Read structured text with a navigable outline
+[ReAct (Yao et al., arXiv v3)](https://arxiv.org/abs/2210.03629v3) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
-Open a processed PDF and click **M** to show its Markdown companion. Follow the
-heading outline, read formulas and tables, inspect recognized citations and
-adjust text size while keeping the PDF available in the native reader.
+[![Title, abstract and section outline beside page 1 of the original PDF](docs/theme/assets/showcase/react-overview.png)](docs/theme/assets/showcase/react-overview.png)
 
-![Markdown reader with a heading outline, reading controls and synthetic research text](docs/assets/showcase/reader-overview.png)
+*Title, abstract and section outline beside page of the original PDF.*
 
-[Explore the reader](https://lianghx123.github.io/zoteroknowledgemcp/reader/)
+[![Figure 1 and its caption beside the same figure on PDF page](docs/theme/assets/showcase/react-reader.png)](docs/theme/assets/showcase/react-reader.png)
 
-### Find passages inside a paper or across your knowledge libraries
+*Figure 1 and its caption beside the same figure on PDF page.*
 
-Search the current document from its companion sidebar, or search a knowledge
-library from Zotero's search dropdown. Text search works with published content;
-semantic, enhanced semantic and fusion modes use configured model services.
-Open a result to inspect its passage and source context.
+[![A continuous Markdown paragraph beside the break between PDF pages](docs/theme/assets/showcase/react-cross-page.png)](docs/theme/assets/showcase/react-cross-page.png)
 
-![Document search showing highlighted matches and passage locations in a fictional paper](docs/assets/showcase/document-search.png)
+*A continuous Markdown paragraph beside the break between PDF pages.*
 
-[Choose a search mode](https://lianghx123.github.io/zoteroknowledgemcp/search/)
+[![ALFWorld and WebShop results rendered as Markdown tables beside Tables on PDF](docs/theme/assets/showcase/react-results.png)](docs/theme/assets/showcase/react-results.png)
 
-### Correct extracted content before using it downstream
+*ALFWorld and WebShop results rendered as Markdown tables beside Tables on PDF.*
 
-Edit a block's Markdown or formula source and switch to preview. Supported blocks
-also allow type changes, insertion and confirmed deletion. **Apply block** updates
-the working preview; **Save document** publishes the corrections for subsequent
-reading and retrieval. Unsaved edits are lost when the reader closes or Zotero
-restarts.
+[![The WebGPT citation matched to its bibliography entry beside the source passage on PDF page](docs/theme/assets/showcase/react-citation.png)](docs/theme/assets/showcase/react-citation.png)
 
-![Block editor preview with formatted synthetic text and the document's results table](docs/assets/showcase/block-editing.png)
+*The citation matched to its bibliography entry beside the source passage on PDF page.*
 
-[Learn how editing and saving work](https://lianghx123.github.io/zoteroknowledgemcp/reader/#correct-a-block)
+<a name="connect-agent"></a>
 
-## Your first paper
+## Let an AI agent read the knowledge base over MCP
 
-1. **Install the XPI.** In Zotero, open **Tools → Plugins → gear menu → Install
-   Plugin From File…** and select `zotero-knowledge-mcp.xpi`. Restart if requested.
-   Download the XPI, rather than GitHub's source ZIP or tar archive.
-2. **Configure a parser.** Open **Zotero Settings → Knowledge MCP → Document
-   parsing**. Select **PaddleOCR (PaddleOCR VL-1.6)** or **MinerU (VLM)**, enter the
-   matching credentials, enable parsing and save.
-3. **Add one local PDF.** Right-click its Zotero item, choose **Add to Knowledge
-   Base**, and select a destination. Open **Import Tasks** to follow extraction
-   and any enabled semantic-indexing work.
-4. **Read and search.** Open the PDF, click **M**, and try the outline and text
-   search. For semantic retrieval, configure and enable **Models and retrieval**
-   and wait for the matching content to be indexed.
-5. **Connect an AI client when needed.** Enable local MCP, issue a token for
-   specific knowledge libraries and configure the client with the address shown
-   in settings. Search/read permissions and annotation/summary writes are separate.
+An AI agent can search your Zotero knowledge library, locate the relevant section or table, and retrieve the text with source identifiers. Run a compatible MCP client on the same computer and keep Zotero open. [MCP setup and Codex example](https://lianghx123.github.io/zoteroknowledgemcp/mcp/)
 
-End users do **not** need Node.js, npm, Python or an external helper server.
-Parser/model services can require provider accounts, API credentials and paid quota.
-Parsing, model services and MCP start disabled on a new installation.
+![MCP connects Zotero and an AI agent](docs/theme/assets/showcase/mcp-overview.png)
 
-[Full first-document walkthrough](https://lianghx123.github.io/zoteroknowledgemcp/quick-start/)
-· [Service configuration](https://lianghx123.github.io/zoteroknowledgemcp/configuration/)
-· [Installation and SHA-256 verification](https://lianghx123.github.io/zoteroknowledgemcp/installation/)
+1. In **Settings → Knowledge MCP → MCP connection**, select **Enable local MCP**, click **Apply connection settings**, and copy the displayed address. The default is `http://127.0.0.1:23126/mcp/knowledge`.
+2. Create a token for the knowledge library the agent should read. For the example below, select **Discover and search** and **Read literature**.
+3. Use that address and Bearer token to configure a **Streamable HTTP** MCP connection in your client. After ReAct has finished processing in the authorized library, try the following prompt.
 
-## Use your knowledge libraries from an AI client
+> Find ReAct by Yao et al. in Zotero. Read section 4 and compare ReAct with Act on ALFWorld and WebShop. Cite the table for each result.
 
-The local MCP server exposes 16 tools for literature discovery, passage search,
-structured document/section/block reading, references and permitted
-annotation/summary writes. A client can first locate relevant papers, then read
-selected sections with their source identifiers instead of requiring you to
-paste whole documents into a chat.
+[Check the example against the paper](https://lianghx123.github.io/zoteroknowledgemcp/mcp/#try-react-with-an-agent)
 
-The default address is `http://127.0.0.1:23126/mcp/knowledge`. It uses authenticated
-Streamable HTTP with SSE responses and accepts same-computer connections while
-Zotero is running. It does not provide a built-in AI chat or public remote access.
+<a name="install-and-api"></a>
 
-For Codex, make your token available as `ZOTERO_KNOWLEDGE_MCP_TOKEN` in the
-client's launch environment, then add the server:
+## Install and read your first paper
 
-```sh
-codex mcp add zotero-knowledge --url http://127.0.0.1:23126/mcp/knowledge --bearer-token-env-var ZOTERO_KNOWLEDGE_MCP_TOKEN
-```
+You need Zotero and the XPI to install. To process a PDF, prepare a local attachment and an API key or token for **one** parser (PaddleOCR or MinerU). For semantic search, also get an **Alibaba Cloud Model Studio (Bailian) API key**. [Get API credentials](https://lianghx123.github.io/zoteroknowledgemcp/api-credentials/)
 
-Use the actual address from settings if you changed the port. The token secret
-is shown once; grant only the libraries and permissions the client needs.
+![Installation route from the XPI download through Zotero's plugin manager to Knowledge MCP in Settings](docs/theme/assets/showcase/install-route.png)
 
-[MCP setup and token management](https://lianghx123.github.io/zoteroknowledgemcp/mcp/)
+1. **Install the XPI.** Download [`zotero-knowledge-mcp.xpi`](https://github.com/lianghx123/zoteroknowledgemcp/releases/download/v0.2.0-preview.1/zotero-knowledge-mcp.xpi). In Zotero, open **Tools → Plugins → ⚙ → Install Plugin From File…**, select the XPI and restart if prompted. Confirm that **Knowledge MCP** appears in Zotero Settings. [Installation and upgrades](https://lianghx123.github.io/zoteroknowledgemcp/installation/)
+2. **Enable PDF parsing.** Open **Knowledge MCP → Document parsing**, choose **PaddleOCR (PaddleOCR VL-1.6)** or **MinerU (VLM)**, paste the matching credential, select **Enable parsing** and click **Save**. [Parser settings](https://lianghx123.github.io/zoteroknowledgemcp/configuration/#document-parsing)
+3. **Process your first paper.** Right-click a Zotero item with a local PDF and choose **Add to Knowledge Base**. Open **My Knowledge Base → Import Tasks** in the left sidebar. When **Extract document content** finishes, open that PDF and click **M** to see the extracted text. [First-paper walkthrough](https://lianghx123.github.io/zoteroknowledgemcp/quick-start/)
+4. **Set up semantic search when needed.** Under **Models and retrieval**, enter your Bailian key in **Embedding service**, test the connection, enable model services and save. For already parsed papers, choose **Vectorize existing documents** and wait for indexing. [Embedding settings](https://lianghx123.github.io/zoteroknowledgemcp/configuration/#models-and-retrieval)
 
-## Data, privacy and updates
+The knowledge database and extracted content are stored on your computer. Parsing sends the selected PDF to the parser, and embeddings send extracted text or search queries to the model provider. [Data and privacy](https://lianghx123.github.io/zoteroknowledgemcp/privacy/)
 
-- **Originals stay in Zotero.** Knowledge organization and extracted content are
-  separate from native bibliographic records and attachment files.
-- **Derived data is local.** The knowledge database, extracted assets and indexes
-  reside under `knowledgemcp/` in Zotero's data directory.
-- **Configured services receive data.** Parsing uploads selected PDFs; embeddings
-  send text or queries; optional reranking can send candidate passages. An
-  authorized AI client may send retrieved content to its own model provider.
-- **Protect credentials and backups.** Parser keys currently reside in plaintext
-  in local `parsing.json`; model keys use Gecko Login Manager. Close Zotero and
-  back up its complete data directory before preview upgrades. Upgrade snapshots
-  do not replace a complete external backup.
-- **Previews update manually.** The automatic channel accepts verified stable
-  releases only. With no stable release, the feed remains empty. Installing an older
-  XPI does not downgrade a newer database schema.
+## User guide
 
-[Data and privacy](https://lianghx123.github.io/zoteroknowledgemcp/privacy/)
-· [Troubleshooting](https://lianghx123.github.io/zoteroknowledgemcp/troubleshooting/)
+[English](https://lianghx123.github.io/zoteroknowledgemcp/) · [简体中文](https://lianghx123.github.io/zoteroknowledgemcp/zh-CN/) · [繁體中文](https://lianghx123.github.io/zoteroknowledgemcp/zh-TW/) · [Deutsch](https://lianghx123.github.io/zoteroknowledgemcp/de/) · [Français](https://lianghx123.github.io/zoteroknowledgemcp/fr-FR/) · [Español](https://lianghx123.github.io/zoteroknowledgemcp/es-ES/) · [日本語](https://lianghx123.github.io/zoteroknowledgemcp/ja-JP/)
 
-## Preview status
+[Troubleshooting](https://lianghx123.github.io/zoteroknowledgemcp/troubleshooting/) · [Report a problem](https://github.com/lianghx123/zoteroknowledgemcp/issues)
 
-The local knowledge, parsing, retrieval, reader/editing and MCP workflows are
-implemented. This is still a development preview: approximately 1,000-paper
-end-to-end acceptance, independently assessed retrieval quality, complete
-backup/restore tooling and broader cross-platform acceptance remain pending.
-Public HTTPS/relay MCP access, plugin cloud synchronization and direct import of
-arbitrary parser results are not available.
+## Development
 
-[Release notes](docs/releases/0.2.0-preview.1.md)
-· [Compatibility and support](https://lianghx123.github.io/zoteroknowledgemcp/support/)
-· [Detailed delivery status](docs/development/project-status.md)
+Use **Node.js 22.23.1** and an isolated Zotero 10 profile. See the [development guide](docs/development/getting-started.md) and [current implementation and acceptance status](docs/development/project-status.md).
 
-## For contributors
-
-Use **Node.js 22.23.1** and an isolated Zotero 10 development profile. Start with
-[AGENTS.md](AGENTS.md) and the [development guide](docs/development/getting-started.md)
-for setup, hot reload, validation commands and data-safety requirements.
-
-[Architecture](docs/development/src-architecture.md)
-· [Implementation reference](docs/development/implementation-overview.md)
-· [Release and stable-update workflow](docs/development/releases.md)
-· [Documentation publishing](docs/development/documentation.md)
-
-## Credits and license
-
-Created and maintained by [lianghx123](https://github.com/lianghx123).
-Project code and documentation use the [MIT license](LICENSE). Bundled
-third-party components retain their own licenses and notices.
+Maintained by [lianghx123](https://github.com/lianghx123). [MIT license](LICENSE).

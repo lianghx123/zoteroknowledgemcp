@@ -1,8 +1,8 @@
 # Zotero Knowledge MCP
 
-Turn selected Zotero PDF attachments into a local, searchable knowledge library.
-Read extracted text beside the PDF, correct it when needed, and give an AI client
-explicit access through the Model Context Protocol (MCP).
+Read structured papers in Zotero and let your AI agent work with the same literature. Zotero Knowledge MCP organizes selected PDFs into a local knowledge base with sections, tables, figures and text blocks.
+
+[Structured reading](#structured-reading) · [Connect an agent](#connect-agent) · [Installation and APIs](#install-and-api)
 
 **Current release: 0.2.0-preview.1.** Requires Zotero **10.0.x**. Native acceptance
 has used Windows with Zotero 10.0.6–10.0.8; equivalent macOS and Linux acceptance
@@ -13,35 +13,49 @@ is pending. This is a preview with manual installation and upgrades.
 
 [Release notes and all versions](https://github.com/lianghx123/zoteroknowledgemcp/releases)
 
-Current download: 0.2.0-preview.1 for Zotero 10.0.x. The source, release XPI and checksum are public; no GitHub account is needed to download them.
+## Read a structured paper alongside the original PDF { #structured-reading }
 
-## Start here
+Click **M** in Zotero’s PDF reader to open the Markdown pane. Use the outline to jump to a section, inspect the figures and tables, and compare the extracted text with the source PDF. Edit and save corrections when needed.
 
-1. [Install the plugin](installation.md) from the release XPI.
-2. [Process your first document](quick-start.md) with a supported parsing service.
-3. [Configure semantic search](configuration.md) if you want model-backed retrieval.
-4. [Connect an AI client](mcp.md) if you want external tools to search and read it.
+The left pane shows the extracted Markdown, and the right pane shows the original PDF. [ReAct (Yao et al., arXiv v3)](https://arxiv.org/abs/2210.03629v3) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
-End users do not need Node.js, npm, Python or a separate background server.
-Parser and model providers may require accounts, API credentials and paid quota.
+[![Title, abstract and section outline beside page 1 of the original PDF](assets/showcase/react-overview.png)](assets/showcase/react-overview.png)
 
-## What you can do
+*Title, abstract and section outline beside page 1 of the original PDF.*
 
-| Task | Guide |
-| --- | --- |
-| Organize selected papers and synchronize Zotero collections | [Knowledge libraries](knowledge-libraries.md) |
-| Find papers and passages with text or semantic search | [Search](search.md) |
-| Read Markdown, follow citations and save text corrections | [Read and edit](reader.md) |
-| Authorize local AI clients to use your knowledge libraries | [MCP connection](mcp.md) |
-| Understand external requests, credentials and backups | [Data and privacy](privacy.md) |
-| Diagnose configuration and processing problems | [Troubleshooting](troubleshooting.md) |
+[![Figure 1 and its caption beside the same figure on PDF page 2](assets/showcase/react-reader.png)](assets/showcase/react-reader.png)
 
-## Preview boundaries
+*Figure 1 and its caption beside the same figure on PDF page 2.*
 
-Zotero remains responsible for your original library and attachments. The plugin
-stores derived content locally and uses configured external services for parsing,
-embeddings and optional reranking. Public remote MCP access, plugin cloud sync,
-direct import of arbitrary parser output and integrated full backup/restore are
-not available. A 1,000-paper full-workflow acceptance is still pending.
+[![A continuous Markdown paragraph beside the break between PDF pages 3 and 4](assets/showcase/react-cross-page.png)](assets/showcase/react-cross-page.png)
+
+*A continuous Markdown paragraph beside the break between PDF pages 3 and 4.*
+
+[![ALFWorld and WebShop results rendered as Markdown tables beside Tables 3 and 4 on PDF page 8](assets/showcase/react-results.png)](assets/showcase/react-results.png)
+
+*ALFWorld and WebShop results rendered as Markdown tables beside Tables 3 and 4 on PDF page 8.*
+
+[![The WebGPT citation matched to its bibliography entry beside the source passage on PDF page 9](assets/showcase/react-citation.png)](assets/showcase/react-citation.png)
+
+*The WebGPT citation matched to its bibliography entry beside the source passage on PDF page 9.*
+
+[Reader guide](reader.md)
+
+## Let an AI agent read the knowledge base over MCP { #connect-agent }
+
+A compatible agent on the same computer can search the libraries you authorize, find the paper it needs and read a specific section or block. The tool results include Markdown and source identifiers, so the agent can trace a passage to its paper.
+
+[![MCP connects Zotero and an AI agent](assets/showcase/mcp-overview.png)](assets/showcase/mcp-overview.png)
+
+[MCP connection](mcp.md) · [Knowledge libraries](knowledge-libraries.md) · [Search](search.md)
+
+## Install and read your first paper { #install-and-api }
+
+1. [Install the plugin](installation.md) — Install the XPI in Zotero and check that **Knowledge MCP** appears in Settings.
+2. [Get API credentials](api-credentials.md) — Get a parsing key or token for either PaddleOCR or MinerU. Get a Bailian embedding key as well if you plan to use semantic search.
+3. [Process your first document](quick-start.md) — Set up one parser, add a PDF and open its Markdown companion with **M**.
+4. [MCP connection](mcp.md) — Enable MCP and connect an agent to the knowledge library when you are ready.
+
+[Configure semantic search](configuration.md) · [Data and privacy](privacy.md) · [Troubleshooting](troubleshooting.md)
 
 Plugin author: [lianghx123](https://github.com/lianghx123). [Source and releases](https://github.com/lianghx123/zoteroknowledgemcp) are publicly accessible.

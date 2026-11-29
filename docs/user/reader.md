@@ -37,3 +37,27 @@ Saving publishes a new content generation with conflict detection. Unchanged
 matching vectors can be reused; changed text follows the configured background
 embedding policy. If saving reports a conflict, preserve your unsaved text
 before reloading the current document.
+
+## ReAct in Zotero { #react-showcase }
+
+The left pane shows the extracted Markdown, and the right pane shows the original PDF. [ReAct (Yao et al., arXiv v3)](https://arxiv.org/abs/2210.03629v3) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+[![Title, abstract and section outline beside page 1 of the original PDF](assets/showcase/react-overview.png)](assets/showcase/react-overview.png)
+
+*Title, abstract and section outline beside page 1 of the original PDF.*
+
+[![Figure 1 and its caption beside the same figure on PDF page 2](assets/showcase/react-reader.png)](assets/showcase/react-reader.png)
+
+*Figure 1 and its caption beside the same figure on PDF page 2.*
+
+[![A continuous Markdown paragraph beside the break between PDF pages 3 and 4](assets/showcase/react-cross-page.png)](assets/showcase/react-cross-page.png)
+
+*A continuous Markdown paragraph beside the break between PDF pages 3 and 4.*
+
+[![ALFWorld and WebShop results rendered as Markdown tables beside Tables 3 and 4 on PDF page 8](assets/showcase/react-results.png)](assets/showcase/react-results.png)
+
+*ALFWorld and WebShop results rendered as Markdown tables beside Tables 3 and 4 on PDF page 8.*
+
+[![The WebGPT citation matched to its bibliography entry beside the source passage on PDF page 9](assets/showcase/react-citation.png)](assets/showcase/react-citation.png)
+
+*The WebGPT citation matched to its bibliography entry beside the source passage on PDF page 9.*

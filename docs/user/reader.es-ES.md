@@ -23,3 +23,27 @@ El cambio de tipo, la inserción y el borrado confirmado están disponibles para
 Aplicar un bloque no guarda el documento. Los cambios sin guardar y el historial en memoria se pierden al cerrar el lector PDF o reiniciar Zotero/el complemento. Ocultar Markdown conserva la sesión.
 
 Guardar publica una generación nueva con detección de conflictos. Se pueden reutilizar vectores compatibles sin cambios; el texto modificado sigue la política de embeddings en segundo plano. Ante un conflicto, conserva el texto pendiente antes de recargar.
+
+## ReAct en Zotero { #react-showcase }
+
+El panel izquierdo muestra el texto extraído en Markdown y el derecho, el PDF original. [ReAct (Yao et al., arXiv v3)](https://arxiv.org/abs/2210.03629v3) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+[![Título, resumen e índice junto a la página 1 del PDF original](assets/showcase/react-overview.png)](assets/showcase/react-overview.png)
+
+*Título, resumen e índice junto a la página 1 del PDF original.*
+
+[![Figura 1 y su pie junto a la misma figura en la página 2 del PDF](assets/showcase/react-reader.png)](assets/showcase/react-reader.png)
+
+*Figura 1 y su pie junto a la misma figura en la página 2 del PDF.*
+
+[![Un párrafo continuo en Markdown junto al salto entre las páginas 3 y 4 del PDF](assets/showcase/react-cross-page.png)](assets/showcase/react-cross-page.png)
+
+*Un párrafo continuo en Markdown junto al salto entre las páginas 3 y 4 del PDF.*
+
+[![Resultados de ALFWorld y WebShop en Markdown junto a las tablas 3 y 4 en la página 8 del PDF](assets/showcase/react-results.png)](assets/showcase/react-results.png)
+
+*Resultados de ALFWorld y WebShop en Markdown junto a las tablas 3 y 4 en la página 8 del PDF.*
+
+[![La cita de WebGPT enlazada a su referencia bibliográfica junto al pasaje de la página 9 del PDF](assets/showcase/react-citation.png)](assets/showcase/react-citation.png)
+
+*La cita de WebGPT enlazada a su referencia bibliográfica junto al pasaje de la página 9 del PDF.*

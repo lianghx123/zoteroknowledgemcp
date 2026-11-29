@@ -1,49 +1,35 @@
 # Process your first document
 
-Start with one paper whose PDF is already available locally in Zotero. Processing
-uploads that PDF to the parser you configure; check your provider's terms before
-using confidential material.
+Install the plugin and pick a paper whose PDF you can open locally in Zotero. For structured reading and keyword search, prepare one parsing credential from PaddleOCR or MinerU. For semantic search, also prepare a Bailian embedding API key. The parser receives the selected PDF. [Install the plugin](installation.md) · [Get API credentials](api-credentials.md)
 
-## 1. Configure a parser
+![Illustrated path from a local PDF through import and extraction to the Markdown reader](assets/showcase/first-paper-route.png)
 
-Open **Zotero Settings → Knowledge MCP → Document parsing**.
-Choose **PaddleOCR (PaddleOCR VL-1.6)** or **MinerU (VLM)**, enter the matching
-service credentials, enable parsing and save. See [service configuration](configuration.md)
-for endpoint details.
+## 1. Configure and save a parser
 
-## 2. Add the paper
+Open **Zotero Settings → Knowledge MCP → Document parsing**. In **Parser**, choose **PaddleOCR (PaddleOCR VL-1.6)** or **MinerU (VLM)**. Paste that provider's credential into **API key**, keep the default endpoint, select **Enable parsing**, and click **Save**.
 
-In a native Zotero literature view, right-click the paper and use
-**Add to Knowledge Base**, selecting the desired knowledge library or folder.
-The plugin admits its metadata and queues eligible PDF attachments. Adding the
-same paper to the same location again does not create a duplicate resource.
+Wait for the saved confirmation. See [service configuration](configuration.md) for endpoint and credential details.
 
-An item without a PDF can still have metadata in the knowledge base, but it
-cannot acquire extracted text from that metadata alone.
+## 2. Add the paper from your Zotero library
 
-## 3. Follow processing
+In Zotero's regular item list, right-click the paper and choose **Add to Knowledge Base**. This adds it to the default knowledge library and queues the eligible PDF. To choose a different library or folder, use **Add to Knowledge Base…**.
 
-Open **Import Tasks**. The workflow groups three stages:
+## 3. Wait for extraction to finish
 
-1. Add to knowledge base.
-2. Extract document content.
-3. Prepare semantic search, when enabled.
+Expand **My Knowledge Base** in Zotero's left sidebar and select **Import Tasks**. Select the task for your paper and check **Extract document content**. Once the content is saved, you can read it and search its text. Semantic indexing is optional.
 
-Extraction includes preparation, upload, provider waiting, extraction, download
-and local saving. A provider page percentage describes extraction progress,
-not the percentage of the complete workflow. You can inspect failures and use
-the available cancel/retry controls. Retrying the vector stage does not upload
-the PDF again.
+If no task appears, check that the PDF is available locally and that parsing was enabled and saved. If extraction fails, open the task details, fix the reported problem and retry it. See [troubleshooting](troubleshooting.md).
 
-## 4. Read the result
+## 4. Open the PDF and click M
 
-Open the PDF in Zotero's native reader and click **M** to open its Markdown
-companion. If the reader was open before processing completed, close and reopen
-it. Use the outline, document search and citation previews to navigate.
-See [reading and editing](reader.md).
+Open the same PDF in Zotero and click **M** next to the sidebar button in the reader toolbar. If the PDF was already open, close and reopen it. The Markdown pane should show the paper's headings and extracted text.
 
-## 5. Search or connect a client
+[![Title, abstract and section outline beside page 1 of the original PDF](assets/showcase/react-overview.png)](assets/showcase/react-overview.png)
 
-Text search works with published text without an embedding service. For semantic
-search, configure and enable model services, then allow indexing to finish.
-Use [search](search.md) or [connect a local AI client](mcp.md).
+The left pane shows the extracted Markdown, and the right pane shows the original PDF. [ReAct (Yao et al., arXiv v3)](https://arxiv.org/abs/2210.03629v3) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+Try a heading in the outline, or open the search sidebar and look for a term you can see in the text. See [reading and editing](reader.md).
+
+## 5. Search across papers or connect a client
+
+Use [text search](search.md) to find passages in your knowledge libraries. For meaning-based search, [configure an embedding service](configuration.md) and wait for indexing. To use the library in a local AI application, [set up an MCP connection](mcp.md).

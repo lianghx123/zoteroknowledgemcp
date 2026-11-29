@@ -5,21 +5,22 @@
 
 [Notes et toutes les versions](https://github.com/lianghx123/zoteroknowledgemcp/releases)
 
-Téléchargement actuel : 0.2.0-preview.1 pour Zotero 10.0.x. Le code source, le XPI publié et sa somme de contrôle sont publics et téléchargeables sans compte GitHub.
-
 ## Prérequis
 
-- Zotero **10.0.x**. Windows a fait l’objet de vérifications natives ; une validation équivalente sous macOS et Linux reste à effectuer.
-- Un PDF disponible localement pour traiter son contenu.
-- Un service d’analyse compatible avec ses identifiants ; la recherche sémantique nécessite aussi un service d’embeddings compatible.
+Installez Zotero 10.0.x. Pour installer le module, Zotero et le XPI suffisent. Pour traiter une publication, prévoyez un PDF local et des identifiants API pour un service d’analyse. [Obtenir les identifiants API](api-credentials.md)
 
-## Installer
+## Installer le XPI dans Zotero
 
-1. Ouvrez la [préversion](https://github.com/lianghx123/zoteroknowledgemcp/releases/tag/v0.2.0-preview.1).
-2. Téléchargez **zotero-knowledge-mcp.xpi**. Les archives ZIP et tar du code source ne sont pas des modules installables.
-3. Dans Zotero, ouvrez **Outils → Modules complémentaires**, puis le menu engrenage et **Installer un module depuis un fichier…**. Sélectionnez le XPI.
-4. Redémarrez si Zotero le demande, puis ouvrez **Paramètres de Zotero → Knowledge MCP**.
-5. Suivez le guide du [premier document](quick-start.md). L’analyse, les modèles et MCP local sont désactivés par défaut.
+![Schéma du parcours du fichier XPI au panneau Knowledge MCP via le gestionnaire d’extensions de Zotero](assets/showcase/install-route.png)
+
+1. **Télécharger.** Enregistrez [`zotero-knowledge-mcp.xpi`](https://github.com/lianghx123/zoteroknowledgemcp/releases/download/v0.2.0-preview.1/zotero-knowledge-mcp.xpi) dans un dossier facile à retrouver. Dans les fichiers de la version GitHub, sélectionnez celui qui se termine par `.xpi`.
+2. **Ouvrir le gestionnaire.** Dans Zotero, choisissez **Outils → Extensions** et cliquez sur la roue dentée en haut du gestionnaire.
+3. **Choisir le fichier.** Sélectionnez **Installer une extension depuis un fichier…**, ouvrez le XPI téléchargé et confirmez. Redémarrez Zotero si l’application vous le demande.
+4. **Vérifier l’installation.** Repérez **Zotero Knowledge MCP** dans la liste. Ouvrez les paramètres depuis le menu **Édition** sous Windows ou Linux, ou **Zotero** sous macOS, puis sélectionnez **Knowledge MCP**.
+
+Quand le panneau de paramètres s’ouvre, l’installation est terminée. L’analyse, la recherche sémantique et MCP sont désactivés au départ. [Obtenir les identifiants API](api-credentials.md) · [Traiter le premier document](quick-start.md)
+
+Si Zotero refuse le fichier, vérifiez l’extension `.xpi`, la version de Zotero et la somme de contrôle ci-dessous. Consultez le [dépannage](troubleshooting.md).
 
 ## Vérifier le téléchargement
 
